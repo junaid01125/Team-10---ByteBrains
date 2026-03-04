@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta -->
+    <meta name="description" content="ByteBrains - Find Your Team. Connect with local sports teams, book turfs, and buy sports equipment in Kurnool.">
+    <meta name="keywords" content="sports, turf booking, teams, marketplace, Kurnool, hackathon project">
+    <meta name="author" content="ByteBrains Team">
+    
+    <title>ByteBrains | Find Your Team - Kurnool</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <h1>🧠 ByteBrains</h1>
+            <p>Find Your Team - Kurnool Edition</p>
+        </div>
+
+        <nav class="nav-buttons">
+            <button class="nav-btn active" data-section="profile">Profile</button>
+            <button class="nav-btn" data-section="teams">Teams</button>
+            <button class="nav-btn" data-section="turfs">Turfs</button>
+            <button class="nav-btn" data-section="marketplace">Marketplace</button>
+            <button class="nav-btn" data-section="chat">Chat</button>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="main-container">
+
+<!-- ================= PROFILE SECTION ================= -->
+<section id="profile" class="section active">
+<div class="container">
+<h2>My Profile</h2>
+
+<div class="profile-form">
+<h3>Create Your Profile</h3>
+
+<form id="profileForm">
+
+<div class="form-group">
+<label>Name:</label>
+<input type="text" id="userName" placeholder="Enter your name" required>
+</div>
+
+<div class="form-group">
+<label>Sport:</label>
+<select id="userSport" required>
+<option value="">Select a sport</option>
+<option value="Cricket">Cricket</option>
+<option value="Kabaddi">Kabaddi</option>
+<option value="Football">Football</option>
+<option value="Badminton">Badminton</option>
+<option value="Tennis">Tennis</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Skill Level:</label>
+<select id="userSkill" required>
+<option value="">Select skill level</option>
+<option value="Beginner">Beginner</option>
+<option value="Intermediate">Intermediate</option>
+<option value="Advanced">Advanced</option>
+<option value="Professional">Professional</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Location:</label>
+<input type="text" id="userLocation" placeholder="Enter your location (e.g., Kurnool, Darga Bazaar)" required>
+</div>
+
+<div class="form-group">
+<label>Phone Number:</label>
+<input type="tel" id="userPhone" placeholder="Enter your phone number" required>
+</div>
+
+<button type="submit" class="btn btn-primary">Save Profile</button>
+
+</form>
+</div>
+
+<div class="profile-display" id="profileDisplay" style="display:none;">
+<h3>✅ Your Profile (Saved)</h3>
+
+<div class="profile-card">
+<p><strong>Name:</strong> <span id="displayName">-</span></p>
+<p><strong>Sport:</strong> <span id="displaySport">-</span></p>
+<p><strong>Skill:</strong> <span id="displaySkill">-</span></p>
+<p><strong>Location:</strong> <span id="displayLocation">-</span></p>
+<p><strong>Phone:</strong> <span id="displayPhone">-</span></p>
+</div>
+
+<button class="btn btn-secondary" onclick="editProfile()">Edit Profile</button>
+</div>
+
+</div>
+</section>
+
+<!-- ================= TEAMS SECTION ================= -->
+<section id="teams" class="section">
+<div class="container">
+<h2>Find Teams</h2>
+
+<div class="teams-grid" id="teamsGrid"></div>
+
+</div>
+</section>
+
+<!-- ================= TURFS SECTION ================= -->
+<section id="turfs" class="section">
+<div class="container">
+<h2>Book a Turf</h2>
+
+<div class="turf-selector">
+<select id="turfSelect" class="select-input">
+<option value="">-- Choose a turf --</option>
+</select>
+</div>
+
+<div class="booking-form" id="bookingForm" style="display:none;">
+<h3>Book Your Slot</h3>
+
+<div class="form-group">
+<label>Date:</label>
+<input type="date" id="bookingDate" required>
+</div>
+
+<div class="form-group">
+<label>Time:</label>
+<input type="time" id="bookingTime" required>
+</div>
+
+<div class="form-group">
+<label>Duration:</label>
+<input type="number" id="bookingDuration" min="1" max="8" value="1" required>
+</div>
+
+<button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+</div>
+
+<div class="booking-confirmation" id="bookingConfirmation" style="display:none;">
+<h3>Booking Confirmed ✓</h3>
+<p><strong>Turf:</strong> <span id="confirmTurfName">-</span></p>
+<p><strong>Location:</strong> <span id="confirmTurfLocation">-</span></p>
+<p><strong>Date:</strong> <span id="confirmDate">-</span></p>
+<p><strong>Time:</strong> <span id="confirmTime">-</span></p>
+<p><strong>Duration:</strong> <span id="confirmDuration">-</span></p>
+<p><strong>Total:</strong> ₹<span id="confirmTotalPrice">-</span></p>
+</div>
+
+</div>
+</section>
+
+<!-- ================= MARKETPLACE ================= -->
+<section id="marketplace" class="section">
+<div class="container">
+<h2>Sports Marketplace</h2>
+
+<div class="products-grid" id="productsGrid"></div>
+
+<div class="cart-section">
+<h3>Shopping Cart</h3>
+<div id="cartItems"><p>Your cart is empty</p></div>
+<p><strong>Total:</strong> ₹<span id="cartTotal">0</span></p>
+<button class="btn btn-primary" onclick="checkout()" id="checkoutBtn" style="display:none;">Checkout</button>
+</div>
+
+</div>
+</section>
+
+<!-- ================= CHAT ================= -->
+<section id="chat" class="section">
+<div class="container">
+<h2>Team Chat</h2>
+
+<div class="chat-box">
+<div id="chatMessages"></div>
+
+<div class="chat-input-container">
+<input type="text" id="chatInput" placeholder="Type a message...">
+<button class="btn btn-primary" onclick="sendMessage()">Send</button>
+</div>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+<p>&copy; 2026 ByteBrains | Made for Hackathon</p>
+</footer>
+
+<!-- JS FILES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
